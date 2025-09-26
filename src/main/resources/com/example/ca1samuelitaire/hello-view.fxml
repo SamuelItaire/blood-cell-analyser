@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.example.ca1samuelitaire.Controller">
+    <top>
+        <MenuBar>
+            <Menu text="File">
+                <MenuItem text="Open Image" onAction="#handleOpenImage"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit" onAction="#handleExit"/>
+            </Menu>
+            <Menu text="View">
+                <MenuItem text="Original Image" onAction="#showOriginalImage"/>
+                <MenuItem text="Tricolor Image" onAction="#showTricolorImage"/>
+                <MenuItem text="Cell Detection" onAction="#showCellDetection"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Toggle Numbering" onAction="#toggleNumbering"/>
+                <MenuItem text="Show Large Clusters (Area > 2100)" onAction="#showAllClustersInfo"/>
+            </Menu>
+            <Menu text="Settings">
+                <MenuItem text="Adjust Thresholds" onAction="#showSettingsDialog"/>
+            </Menu>
+        </MenuBar>
+    </top>
+    <center>
+        <StackPane>
+            <ImageView fx:id="imageView" fitWidth="800" fitHeight="600" preserveRatio="true"/>
+        </StackPane>
+    </center>
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" style="-fx-padding: 10; -fx-background-color: #f0f0f0;">
+            <Label text="Red Blood Cells:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="rbcCountLabel" text="0" style="-fx-font-weight: bold;"/>
+            <Label text="White Blood Cells:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="wbcCountLabel" text="0" style="-fx-font-weight: bold;"/>
+            <Label text="Clusters:" style="-fx-font-weight: bold;"/>
+            <Label fx:id="clusterCountLabel" text="0" style="-fx-font-weight: bold;"/>
+        </HBox>
+    </bottom>
+</BorderPane>
